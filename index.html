@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lash House Studio | Luxury Lash Extensions — Buffalo, NY</title>
+  <meta name="description" content="Luxury lash extensions in Buffalo, NY. Classic, hybrid, volume & mega volume sets by certified artist Elaine. Book your appointment today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & TOKENS ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:        #FFFFFF;
+      --off-white:    #FAF9F7;
+      --cream:        #F5EDE8;
+      --blush-pale:   #FAF0F0;
+      --blush:        #EDD5D5;
+      --blush-mid:    #D9B5B5;
+      --nude:         #C9A89A;
+      --gold:         #C4A47C;
+      --black:        #0F0F0F;
+      --charcoal:     #2A2020;
+      --text:         #1C1514;
+      --text-muted:   #7A6A68;
+      --text-light:   #A89A98;
+      --border:       #EDE0DC;
+      --heading-font: 'Cormorant Garamond', Georgia, serif;
+      --body-font:    'DM Sans', system-ui, sans-serif;
+      --radius:       4px;
+      --shadow-soft:  0 2px 24px rgba(180,120,110,0.08);
+      --shadow-card:  0 4px 32px rgba(140,90,80,0.10);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--body-font);
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── UTILITY ─── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--body-font);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--nude);
+    }
+
+    .section-eyebrow { margin-bottom: 0.75rem; }
+
+    .section-title {
+      font-family: var(--heading-font);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .section-title--lg   { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+    .section-title--xl   { font-size: clamp(3rem, 5vw, 4.5rem); }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 560px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--nude);
+      margin: 1.25rem 0;
+    }
+
+    .divider--center { margin: 1.25rem auto; }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-family: var(--body-font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .btn-dark:hover {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border-color: rgba(15,15,15,0.35);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--black);
+      background: rgba(15,15,15,0.04);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+    }
+
+    .btn-nude {
+      background: var(--nude);
+      color: var(--white);
+      border-color: var(--nude);
+    }
+
+    .btn-nude:hover {
+      background: #b8917f;
+      border-color: #b8917f;
+      transform: translateY(-1px);
+    }
+
+    /* ─── NAV ─── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      transition: color 0.35s;
+    }
+
+    #nav.scrolled .nav-logo { color: var(--text); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    #nav.scrolled .nav-links a {
+      color: var(--text-muted);
+    }
+
+    #nav.scrolled .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 1px;
+      transition: all 0.2s;
+    }
+
+    #nav.scrolled .nav-cta {
+      color: var(--text);
+      border-color: rgba(15,15,15,0.4);
+    }
+
+    .nav-cta:hover { opacity: 0.7; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      transition: background 0.35s;
+    }
+
+    #nav.scrolled .nav-hamburger span { background: var(--text); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(10,5,5,0.18) 0%,
+          rgba(10,5,5,0.08) 25%,
+          rgba(10,5,5,0.52) 65%,
+          rgba(10,5,5,0.82) 100%
+        ),
+        url('https://static.glossgenius.com/public/salon/c1c13f5669da3104710b1d8ecbb7c002be7c85c2/website_cover_image/13c646f5519f8dca81a9e61d4ead3063.jpeg');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    /* Soft glow layers */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,154,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(180,130,130,0.15) 0%, transparent 50%);
+    }
+
+    /* Subtle lash texture simulation */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          170deg,
+          transparent 0px,
+          transparent 18px,
+          rgba(255,255,255,0.012) 18px,
+          rgba(255,255,255,0.012) 19px
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--nude);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--nude);
+    }
+
+    .hero-title {
+      font-family: var(--heading-font);
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.02;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .hero-title strong {
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.85;
+      max-width: 500px;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+    }
+
+    /* ─── SECTION PADS ─── */
+    .section-pad { padding: 7rem 0; }
+    .section-pad--sm { padding: 5rem 0; }
+
+    /* ─── SOCIAL PROOF ─── */
+    #proof {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 5rem 0;
+    }
+
+    .proof-top {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .star {
+      width: 18px;
+      height: 18px;
+      fill: #C4A47C;
+    }
+
+    .proof-rating-label {
+      font-family: var(--heading-font);
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .proof-rating-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .testimonial {
+      background: var(--white);
+      padding: 2.5rem 2.25rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--heading-font);
+      font-size: 1.45rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--nude);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-stars .star { width: 12px; height: 12px; }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--off-white);
+      padding: 7rem 0;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.25rem 2rem;
+      transition: background 0.25s;
+      cursor: default;
+      position: relative;
+    }
+
+    .service-card:hover {
+      background: #FDFAFA;
+    }
+
+    .service-card:hover .service-book-link { opacity: 1; transform: translateY(0); }
+
+    .service-num {
+      font-family: var(--heading-font);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--blush-mid);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .service-name {
+      font-family: var(--heading-font);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .service-tag-line {
+      font-size: 0.78rem;
+      color: var(--nude);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .service-meta-row strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .service-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--nude);
+      flex-shrink: 0;
+    }
+
+    .service-price {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+
+    .service-price-note {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .service-book-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-top: 1.25rem;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .service-book-link::after {
+      content: '→';
+    }
+
+    .service-card--wide {
+      grid-column: span 1;
+    }
+
+    .service-img {
+      width: calc(100% + 4rem);
+      margin: -2.25rem -2rem 1.5rem;
+      height: 200px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-img img { transform: scale(1.04); }
+
+    /* ─── WHY US ─── */
+    #why {
+      background: var(--cream);
+      padding: 7rem 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .why-left { }
+
+    .why-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 3rem;
+      border-top: 1px solid var(--blush-mid);
+      border-left: 1px solid var(--blush-mid);
+    }
+
+    .why-feature {
+      padding: 1.75rem 1.5rem;
+      border-bottom: 1px solid var(--blush-mid);
+      border-right: 1px solid var(--blush-mid);
+    }
+
+    .why-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0.875rem;
+      color: var(--nude);
+    }
+
+    .why-feature-title {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .why-feature-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .why-right {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .reassurance-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .reassurance-title {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 1.25rem;
+    }
+
+    .reassurance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reassurance-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .reassurance-list li::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blush-pale);
+      border: 1px solid var(--blush);
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C9A89A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ─── BEFORE & AFTER ─── */
+    #gallery {
+      background: var(--white);
+      padding: 7rem 0;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 3/4;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item:nth-child(1) {
+      background-image: url('https://static.glossgenius.com/public/service/233894/image/image.jpg');
+      background-size: cover; background-position: center;
+    }
+    .gallery-item:nth-child(2) {
+      background-image: url('https://static.glossgenius.com/public/service/61d45b0b9d13caefca6bf54b6d1772ad27261898/image/c6516f62f25a3e11aefa233bbe00d59c.jpg');
+      background-size: cover; background-position: center;
+    }
+    .gallery-item:nth-child(3) {
+      background-image: url('https://static.glossgenius.com/public/service/992994/image/image.jpg');
+      background-size: cover; background-position: center;
+    }
+    .gallery-item:nth-child(4) {
+      background-image: url('https://static.glossgenius.com/public/service/70420eefc4ffc127932f64d43324cc6c97f9ad4b/image/aa36537094749927a050ac8833cfc3c1.jpg');
+      background-size: cover; background-position: center;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(15,10,10,0.55) 0%, transparent 50%);
+    }
+
+    .gallery-label {
+      font-family: var(--heading-font);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .gallery-sublabel {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* Eye lash illustration in gallery items */
+    .gallery-eye {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      width: 120px;
+      opacity: 0.28;
+    }
+
+    .gallery-cta {
+      text-align: center;
+    }
+
+    .gallery-cta p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── MEMBERSHIP ─── */
+    #membership {
+      background: var(--charcoal);
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #membership::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,168,154,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(180,130,120,0.08) 0%, transparent 50%);
+    }
+
+    .membership-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .membership-left .section-title { color: var(--white); }
+    .membership-left .tag { color: var(--nude); }
+
+    .membership-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.85;
+      margin-top: 1rem;
+    }
+
+    .membership-scarcity {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--nude);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .scarcity-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--nude);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .membership-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2.5rem;
+    }
+
+    .membership-card-title {
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--white);
+      font-style: italic;
+      margin-bottom: 0.25rem;
+    }
+
+    .membership-card-sub {
+      font-size: 0.75rem;
+      color: var(--nude);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .membership-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .membership-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .membership-features li::before {
+      content: '—';
+      color: var(--nude);
+      font-weight: 300;
+    }
+
+    .membership-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .membership-price {
+      font-family: var(--heading-font);
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .membership-price-note {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── FAQ ─── */
+    #faq {
+      background: var(--off-white);
+      padding: 7rem 0;
+    }
+
+    .faq-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .faq-left { position: sticky; top: 7rem; }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details:first-of-type {
+      border-top: 1px solid var(--border);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary:hover { color: var(--nude); }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    .faq-icon::before {
+      width: 12px; height: 1.5px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .faq-icon::after {
+      width: 1.5px; height: 12px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    details[open] summary .faq-icon::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .faq-body {
+      padding: 0 0 1.5rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      max-width: 520px;
+    }
+
+    /* ─── SCARCITY CTA ─── */
+    #cta-scarcity {
+      background: var(--blush-pale);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta-scarcity::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,154,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .urgency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,154,0.15);
+      border: 1px solid rgba(201,168,154,0.35);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9A6E60;
+      margin-bottom: 2rem;
+    }
+
+    .urgency-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #C4845C;
+      animation: pulse 1.5s infinite;
+    }
+
+    .cta-title {
+      font-family: var(--heading-font);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .cta-trust {
+      margin-top: 1.75rem;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── FOOTER ─── */
+    #contact {
+      background: var(--black);
+      color: rgba(255,255,255,0.55);
+      padding: 5rem 0 2.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      max-width: 220px;
+    }
+
+    .footer-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.5rem 1rem;
+      transition: all 0.2s;
+    }
+
+    .footer-instagram:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.9;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: rgba(255,255,255,0.85); }
+
+    .footer-hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.9;
+    }
+
+    .footer-hours-row .day { color: rgba(255,255,255,0.6); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 860px) {
+      .services-header { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .why-right { position: static; }
+      .membership-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .faq-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .faq-left { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      #nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .why-features { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-title { letter-spacing: -0.02em; }
+      .hero-scroll { display: none; }
+      .section-pad { padding: 5rem 0; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════ NAV ════════════════════════════════ -->
+  <nav id="nav">
+    <a class="nav-logo" href="#hero">Lash House Studio</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Now</a>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-tag">Lash House Studio &nbsp;·&nbsp; Buffalo, NY</p>
+
+        <h1 class="hero-title">
+          Wake Up<br />
+          <em>Flawless.</em><br />
+          <strong>Every. Single. Day.</strong>
+        </h1>
+
+        <p class="hero-sub">
+          Luxury lash extensions designed to elevate your confidence — from soft natural beauty to bold glam volume.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-nude" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">
+            Book Your Appointment
+          </a>
+          <a class="btn btn-outline-white" href="#services">
+            View Services
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ════════════════════════════════ PROOF ════════════════════════════════ -->
+  <section id="proof">
+    <div class="container">
+      <div class="proof-top fade-up">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="proof-rating-label">5.0</p>
+        <p class="proof-rating-sub">Trusted by 500+ happy clients in Buffalo</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial fade-up">
+          <div class="testimonial-stars">
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-quote">"Best retention I've ever had. I've been going to Elaine for over a year and I'll never go anywhere else."</p>
+          <span class="testimonial-author">— Jasmine R.</span>
+        </div>
+
+        <div class="testimonial fade-up">
+          <div class="testimonial-stars">
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-quote">"I get compliments every single day. My lashes look so natural — people think I was just born with them."</p>
+          <span class="testimonial-author">— Mariah T.</span>
+        </div>
+
+        <div class="testimonial fade-up">
+          <div class="testimonial-stars">
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-quote">"The only lash artist I trust. Elaine is meticulous, gentle, and truly cares about your natural lash health."</p>
+          <span class="testimonial-author">— Destiny W.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ SERVICES ════════════════════════════════ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <div>
+          <p class="tag section-eyebrow">What We Offer</p>
+          <h2 class="section-title section-title--lg">
+            Find Your<br /><em>Perfect Set</em>
+          </h2>
+        </div>
+        <div>
+          <p class="section-sub">Every set is custom-mapped to your eye shape, natural lash health, and lifestyle. Not sure where to start? Book a consultation — we'll guide you.</p>
+          <div class="divider" style="margin-top: 1.5rem;"></div>
+          <a class="btn btn-dark" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener" style="margin-top: 1.25rem;">Book Your Set</a>
+        </div>
+      </div>
+
+      <div class="services-grid fade-up">
+
+        <!-- Classic -->
+        <div class="service-card">
+          <div class="service-img"><img src="https://static.glossgenius.com/public/service/233894/image/image.jpg" alt="Classic Full Set lashes" loading="lazy" /></div>
+          <p class="service-num">01</p>
+          <h3 class="service-name">Classic Full Set</h3>
+          <p class="service-tag-line">Soft &amp; Natural</p>
+          <p class="service-desc">Perfect for first-time lash clients who want soft, natural enhancement. One extension per natural lash for a polished, mascara-free look that feels weightless.</p>
+          <div class="service-meta">
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Best for:</strong> First-timers &amp; natural look lovers</span>
+            </div>
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Fills:</strong> Every 2–3 weeks</span>
+            </div>
+            <div class="service-price">$150 <span class="service-price-note">starting price</span></div>
+          </div>
+          <a class="service-book-link" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book this set</a>
+        </div>
+
+        <!-- Hybrid -->
+        <div class="service-card">
+          <div class="service-img"><img src="https://static.glossgenius.com/public/service/61d45b0b9d13caefca6bf54b6d1772ad27261898/image/c6516f62f25a3e11aefa233bbe00d59c.jpg" alt="Hybrid lash set" loading="lazy" /></div>
+          <p class="service-num">02</p>
+          <h3 class="service-name">Hybrid Set</h3>
+          <p class="service-tag-line">Texture &amp; Dimension</p>
+          <p class="service-desc">A blend of classic and volume techniques for added texture and dimension. The best of both worlds — defined yet fluffy, natural but elevated.</p>
+          <div class="service-meta">
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Best for:</strong> Those wanting more drama without going full glam</span>
+            </div>
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Fills:</strong> Every 2–3 weeks</span>
+            </div>
+            <div class="service-price">$180 <span class="service-price-note">starting price</span></div>
+          </div>
+          <a class="service-book-link" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book this set</a>
+        </div>
+
+        <!-- Volume -->
+        <div class="service-card">
+          <div class="service-img"><img src="https://static.glossgenius.com/public/service/233897/image/image.jpg" alt="Volume lash set" loading="lazy" /></div>
+          <p class="service-num">03</p>
+          <h3 class="service-name">Volume Set</h3>
+          <p class="service-tag-line">Fuller &amp; Fluffier</p>
+          <p class="service-desc">Handmade fans of ultra-fine extensions applied to each natural lash for a fuller, fluffier look. Everyday glam without the mascara.</p>
+          <div class="service-meta">
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Best for:</strong> Everyday glam clients who love a fuller look</span>
+            </div>
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Fills:</strong> Every 2–3 weeks</span>
+            </div>
+            <div class="service-price">$180 <span class="service-price-note">starting price</span></div>
+          </div>
+          <a class="service-book-link" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book this set</a>
+        </div>
+
+        <!-- Mega Volume -->
+        <div class="service-card">
+          <div class="service-img"><img src="https://static.glossgenius.com/public/service/992994/image/image.jpg" alt="Mega Volume lash set" loading="lazy" /></div>
+          <p class="service-num">04</p>
+          <h3 class="service-name">Mega Volume</h3>
+          <p class="service-tag-line">Bold &amp; Dramatic</p>
+          <p class="service-desc">Maximum density, maximum impact. Mega volume delivers bold, dramatic lashes built with mega fans for clients who want to turn every head in the room.</p>
+          <div class="service-meta">
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Best for:</strong> Statement-makers &amp; glam lovers</span>
+            </div>
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Fills:</strong> Every 2–3 weeks</span>
+            </div>
+            <div class="service-price">$230 <span class="service-price-note">starting price</span></div>
+          </div>
+          <a class="service-book-link" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book this set</a>
+        </div>
+
+        <!-- Lash Lift -->
+        <div class="service-card">
+          <div class="service-img"><img src="https://static.glossgenius.com/public/service/70420eefc4ffc127932f64d43324cc6c97f9ad4b/image/aa36537094749927a050ac8833cfc3c1.jpg" alt="Keratin Lash Lift and Tint" loading="lazy" /></div>
+          <p class="service-num">05</p>
+          <h3 class="service-name">Lash Lift &amp; Tint</h3>
+          <p class="service-tag-line">Enhance What's Yours</p>
+          <p class="service-desc">A keratin-infused treatment that lifts, curls, and tints your natural lashes for weeks of wide-eyed, mascara-free beauty. No extensions required.</p>
+          <div class="service-meta">
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Best for:</strong> Low-maintenance clients with good natural lashes</span>
+            </div>
+            <div class="service-meta-row">
+              <span class="service-dot"></span>
+              <span><strong>Lasts:</strong> 6–8 weeks</span>
+            </div>
+            <div class="service-price">$100 <span class="service-price-note">cash only</span></div>
+          </div>
+          <a class="service-book-link" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book this set</a>
+        </div>
+
+        <!-- CTA card -->
+        <div class="service-card" style="background: var(--cream); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:1.25rem;">
+          <p class="tag">Not sure which set?</p>
+          <h3 style="font-family: var(--heading-font); font-size:1.45rem; font-weight:600; color:var(--text); line-height:1.3;">
+            <em>Let's find your perfect look together.</em>
+          </h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.8;">
+            Book a consultation and Elaine will custom-map a set designed specifically for your eye shape and lifestyle.
+          </p>
+          <a class="btn btn-dark" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book a Consult</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ WHY US ════════════════════════════════ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-left fade-up">
+          <p class="tag section-eyebrow">Why Lash House Studio</p>
+          <h2 class="section-title section-title--lg">
+            Safety,<br /><em>Precision &amp;<br />Confidence</em>
+          </h2>
+          <div class="divider"></div>
+          <p class="section-sub">We know the fears — damage, irritation, poor retention. At Lash House Studio, your natural lash health is our first priority. Every service uses premium professional-grade products and techniques that are as safe as they are stunning.</p>
+
+          <div class="why-features">
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <p class="why-feature-title">Certified &amp; Licensed</p>
+              <p class="why-feature-desc">Professionally trained and licensed lash artist with years of hands-on expertise.</p>
+            </div>
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              <p class="why-feature-title">Premium Products</p>
+              <p class="why-feature-desc">Only professional-grade, lash-safe adhesives and extensions used on every client.</p>
+            </div>
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <p class="why-feature-title">Custom Lash Mapping</p>
+              <p class="why-feature-desc">Every set is mapped to your unique eye shape for the most flattering, balanced result.</p>
+            </div>
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <p class="why-feature-title">Sanitary &amp; Safe</p>
+              <p class="why-feature-desc">Disposable tools, sterilized equipment, and strict hygiene protocols every appointment.</p>
+            </div>
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <p class="why-feature-title">Comfort-Focused</p>
+              <p class="why-feature-desc">Relax in a calm, private studio environment designed with your comfort in mind.</p>
+            </div>
+            <div class="why-feature">
+              <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <p class="why-feature-title">Long-Lasting Retention</p>
+              <p class="why-feature-desc">Proper isolation and technique means your lashes stay full and gorgeous for weeks.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-right fade-up">
+          <div class="reassurance-card">
+            <h3 class="reassurance-title">We hear your concerns.<br /><em>Here's our promise.</em></h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.8; margin-bottom:1.5rem;">
+              Damage, irritation, and poor retention are real fears — and valid ones when choosing a lash artist. Here's how we address every concern before you even sit in the chair:
+            </p>
+            <ul class="reassurance-list">
+              <li><strong>No damage to natural lashes</strong> — proper isolation ensures each extension bonds only to a single natural lash, preventing stress or breakage.</li>
+              <li><strong>Sensitivity-friendly</strong> — we use low-fume, ophthalmologist-tested adhesives suitable for sensitive eyes.</li>
+              <li><strong>Retention that lasts</strong> — expert prep, quality product, and proper application technique keep your lashes full for 2–3 weeks.</li>
+              <li><strong>We move at your pace</strong> — first appointment? We'll walk you through every step so you feel confident and comfortable.</li>
+            </ul>
+            <div style="margin-top: 2rem;">
+              <a class="btn btn-dark" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book with Confidence</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ GALLERY ════════════════════════════════ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header fade-up">
+        <p class="tag section-eyebrow">Before &amp; After</p>
+        <h2 class="section-title section-title--lg">
+          Real Results.<br /><em>Real Confidence.</em>
+        </h2>
+        <div class="divider divider--center"></div>
+        <p class="section-sub" style="margin: 0 auto;">Every set you see was custom-mapped and hand-applied in our studio. Follow us on Instagram for more.</p>
+      </div>
+
+      <div class="gallery-grid fade-up">
+        <div class="gallery-item">
+          <div class="gallery-overlay">
+            <p class="gallery-label">Classic Set</p>
+            <p class="gallery-sublabel">Natural Enhancement</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-overlay">
+            <p class="gallery-label">Hybrid Set</p>
+            <p class="gallery-sublabel">Texture &amp; Dimension</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-overlay">
+            <p class="gallery-label">Volume Set</p>
+            <p class="gallery-sublabel">Full &amp; Fluffy</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-overlay">
+            <p class="gallery-label">Lash Lift</p>
+            <p class="gallery-sublabel">Natural Lash Lifted</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-cta fade-up">
+        <a class="btn btn-outline" href="https://instagram.com/lashhousestudio_" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          View Full Gallery on Instagram
+        </a>
+        <p>Follow @lashhousestudio_ for daily inspo &amp; client results</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ MEMBERSHIP ════════════════════════════════ -->
+  <section id="membership">
+    <div class="container">
+      <div class="membership-inner">
+
+        <div class="membership-left fade-up">
+          <p class="tag section-eyebrow">VIP Access</p>
+          <h2 class="section-title section-title--xl">
+            The Lash<br /><em>Membership Club</em>
+          </h2>
+          <p class="membership-sub">
+            Always waking up flawless is a lifestyle, not a one-time appointment. The Lash House Membership gives our most dedicated clients exclusive priority, savings, and perks — every single month.
+          </p>
+          <div class="membership-scarcity">
+            <span class="scarcity-dot"></span>
+            Limited membership spots available — join the waitlist today
+          </div>
+          <div style="margin-top: 2rem;">
+            <a class="btn btn-nude" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Join the Club</a>
+          </div>
+        </div>
+
+        <div class="membership-right fade-up">
+          <div class="membership-card">
+            <p class="membership-card-title">Lash Club Membership</p>
+            <p class="membership-card-sub">Monthly · Cancel Anytime</p>
+
+            <ul class="membership-features">
+              <li>2 lash fills per month, guaranteed</li>
+              <li>Priority booking — always get your preferred slot</li>
+              <li>Birthday month perks &amp; surprise gifts</li>
+              <li>Exclusive member-only discounts on add-ons</li>
+              <li>Early access to new services &amp; openings</li>
+              <li>No cancellation fees for members</li>
+            </ul>
+
+            <div class="membership-price-row">
+              <span class="membership-price">Members Save</span>
+            </div>
+            <a class="btn btn-nude" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%; justify-content:center;">
+              Inquire About Membership
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ FAQ ════════════════════════════════ -->
+  <section id="faq">
+    <div class="container">
+      <div class="faq-inner">
+
+        <div class="faq-left fade-up">
+          <p class="tag section-eyebrow">FAQ</p>
+          <h2 class="section-title section-title--lg">
+            Your<br /><em>Questions,<br />Answered</em>
+          </h2>
+          <div class="divider"></div>
+          <p class="section-sub">Still unsure? Reach out directly and we're happy to help you find the right service.</p>
+          <div style="margin-top: 1.75rem;">
+            <a class="btn btn-dark" href="tel:+17165443720">Call Us</a>
+          </div>
+        </div>
+
+        <div class="faq-list fade-up">
+
+          <details open>
+            <summary>
+              How long do lash extensions last?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              Lash extensions typically last through a full natural lash cycle — about 6 to 8 weeks. However, most clients schedule fills every 2–3 weeks to keep their set looking full and fresh. Retention varies based on aftercare, skin type, and lifestyle.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              Will extensions damage my natural lashes?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              When applied correctly, lash extensions cause zero damage. The key is proper isolation — each extension bonds only to one natural lash, allowing it to shed naturally. We prioritize your lash health above all else and will never over-extend or overload lashes that aren't ready.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              How should I prepare for my appointment?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              Arrive with clean, makeup-free eyes — no mascara, eyeliner, or eye cream. Avoid caffeine if you're prone to twitching. Wear comfortable clothing and plan to relax for the duration of your appointment. That's truly all you need to do.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              What is your cancellation policy?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              We ask for at least 24 hours notice for cancellations or rescheduling. Late cancellations or no-shows may be subject to a fee. We appreciate your understanding — late availability is hard to fill, and your time is respected just as much as ours.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              I have sensitive eyes — can I still get extensions?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              Most people with sensitive eyes can safely wear lash extensions. We use low-fume, ophthalmologist-tested adhesives and take every precaution to prevent contact with skin. If you've had reactions before, let us know in advance so we can do a patch test.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              How do I care for my extensions at home?
+              <span class="faq-icon"></span>
+            </summary>
+            <p class="faq-body">
+              Keep them dry for the first 24 hours. After that, cleanse daily with a lash-safe cleanser, brush gently with a spoolie each morning, and avoid oil-based products near the eyes. Never sleep on your face or rub your eyes. Good aftercare = great retention.
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ SCARCITY CTA ════════════════════════════════ -->
+  <section id="cta-scarcity">
+    <div class="container">
+      <div class="urgency-pill fade-up">
+        <span class="urgency-pulse"></span>
+        Only a few weekend spots left this week
+      </div>
+      <h2 class="cta-title fade-up">
+        Your best lashes<br />are one click away.
+      </h2>
+      <p class="cta-sub fade-up">Don't wait until the spots are gone. Reserve your seat at Lash House Studio and wake up flawless.</p>
+      <a class="btn btn-dark fade-up" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener" style="font-size:0.82rem; padding: 1rem 2.5rem; letter-spacing:0.14em;">
+        Reserve Your Spot Now
+      </a>
+      <p class="cta-trust fade-up">Trusted by 500+ clients · Buffalo's luxury lash studio · Certified Artist Elaine</p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-top">
+
+        <div>
+          <p class="footer-brand">Lash House Studio</p>
+          <p class="footer-tagline">Buffalo's luxury lash studio. Precision, passion, and a little bit of glam — every appointment.</p>
+          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom: 1.25rem;">
+            <a class="footer-instagram" href="https://instagram.com/lashhousestudio_" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @lashhousestudio_
+            </a>
+            <a class="footer-instagram" href="https://instagram.com/lashhousebuffalo" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @lashhousebuffalo
+            </a>
+          </div>
+          <a class="btn btn-nude" href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener" style="font-size:0.72rem;">Book an Appointment</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Hours</p>
+          <div class="footer-hours-row"><span class="day">Monday</span><span>10AM – 5PM</span></div>
+          <div class="footer-hours-row"><span class="day">Tuesday</span><span>10AM – 5:30PM</span></div>
+          <div class="footer-hours-row"><span class="day">Wednesday</span><span>Closed</span></div>
+          <div class="footer-hours-row"><span class="day">Thursday</span><span>10AM – 5PM</span></div>
+          <div class="footer-hours-row"><span class="day">Friday</span><span>10AM – 5PM</span></div>
+          <div class="footer-hours-row"><span class="day">Saturday</span><span>9AM – 2PM</span></div>
+          <div class="footer-hours-row"><span class="day">Sunday</span><span>Closed</span></div>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Location</p>
+          <p>729 Main Street<br />Buffalo, NY 14203</p>
+          <a href="tel:+17165443720" style="margin-top: 0.75rem;">(716) 544-3720</a>
+          <a href="mailto:sheshallbelashed@gmail.com">sheshallbelashed@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Quick Links</p>
+          <a href="#services">Services &amp; Pricing</a>
+          <a href="#why">Why Lash House</a>
+          <a href="#membership">Membership Club</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://lashhousestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Online</a>
+          <p class="footer-col-title" style="margin-top:1.5rem;">Policies</p>
+          <a href="#faq">Cancellation Policy</a>
+          <a href="#faq">Aftercare Guide</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Lash House Studio. All rights reserved. Buffalo, NY.</p>
+        <div class="footer-bottom-links">
+          <a href="#faq">Privacy Policy</a>
+          <a href="#faq">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Scroll-triggered fade-ups
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
